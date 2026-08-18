@@ -10,20 +10,25 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <div className="footer__brand">
-          <span className="footer__logo">Delish.</span>
-          <p>{personalInfo.title}</p>
+        <div className="footer__top">
+          <div className="footer__brand">
+            <div className="footer__logo">
+              <span className="footer__logo-circle">DK</span>
+              DELISH
+            </div>
+            <p>{personalInfo.title}</p>
+          </div>
+
+          <nav className="footer__nav">
+            {navLinks.map((link) => (
+              <button key={link.id} type="button" onClick={() => scrollTo(link.id)}>
+                {link.label}
+              </button>
+            ))}
+          </nav>
         </div>
 
-        <nav className="footer__nav">
-          {navLinks.map((link) => (
-            <button key={link.id} type="button" onClick={() => scrollTo(link.id)}>
-              {link.label}
-            </button>
-          ))}
-        </nav>
-
-        <p className="footer__copy">© {year} {personalInfo.name}</p>
+        <p className="footer__copy">© {year} {personalInfo.name}. All rights reserved.</p>
       </div>
     </footer>
   )

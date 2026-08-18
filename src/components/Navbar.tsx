@@ -7,7 +7,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30)
+    const onScroll = () => setScrolled(window.scrollY > 50)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -21,7 +21,7 @@ export default function Navbar() {
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar__inner">
         <button type="button" className="navbar__logo" onClick={() => scrollTo('home')}>
-          Delish.
+          DEL<span>ISH</span>
         </button>
 
         <nav className="navbar__nav">
@@ -30,11 +30,10 @@ export default function Navbar() {
               {link.label}
             </button>
           ))}
+          <a href={`mailto:${personalInfo.email}`} className="navbar__link">
+            Contact
+          </a>
         </nav>
-
-        <a href={`mailto:${personalInfo.email}`} className="navbar__cta">
-          Let&apos;s talk
-        </a>
 
         <button
           type="button"
@@ -60,7 +59,7 @@ export default function Navbar() {
                 {link.label}
               </button>
             ))}
-            <a href={`mailto:${personalInfo.email}`}>Let&apos;s talk</a>
+            <a href={`mailto:${personalInfo.email}`}>Contact</a>
           </motion.div>
         )}
       </AnimatePresence>

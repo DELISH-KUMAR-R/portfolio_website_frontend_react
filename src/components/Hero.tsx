@@ -1,54 +1,65 @@
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
 import { personalInfo } from '../data/portfolio'
 import Marquee from './Marquee'
 
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
+
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '15%'])
+  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+
   return (
-    <section id="home" className="hero">
-      <div className="hero__blob hero__blob--1" aria-hidden="true" />
-      <div className="hero__blob hero__blob--2" aria-hidden="true" />
+    <section id="home" className="hero" ref={ref}>
+      <motion.div className="hero__bg" style={{ y: bgY }}>
+        <div className="hero__bg-gradient" />
+      </motion.div>
 
-      <div className="hero__grid">
-        <motion.div
-          className="hero__text"
-          initial={{ opacity: 0, y: 40 }}
+      <motion.div
+        className="hero__content"
+        style={{ y: textY, opacity }}
+      >
+        <motion.h1
+          className="hero__name"
+          initial={{ opacity: 0, y: 60, filter: 'blur(10px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 1.2, ease }}
+        >
+          DELISH{' '}
+          <span className="hero__name-highlight">Kumar R</span>
+        </motion.h1>
+
+        <motion.p
+          className="hero__role"
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.9, delay: 0.3, ease }}
         >
-          <p className="hero__label">Portfolio — 2024</p>
-          <h1 className="hero__name">
-            Delish
-            <br />
-            Kumar R
-          </h1>
-          <p className="hero__role">{personalInfo.title}</p>
-          <p className="hero__bio">
-            Crafting scalable full-stack applications with React &amp; Spring Boot.
-            Based in {personalInfo.location}.
-          </p>
-          <div className="hero__actions">
-            <a href="#projects" className="btn btn--primary">View projects</a>
-            <a href="#contact" className="btn btn--ghost">Get in touch</a>
-          </div>
-        </motion.div>
+          {personalInfo.title}
+        </motion.p>
 
         <motion.div
-          className="hero__visual"
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="hero__actions"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6, ease }}
         >
-          <div className="hero__frame">
-            <div className="hero__portrait">
-              <span className="hero__initials">DK</span>
-            </div>
-            <div className="hero__badge">
-              <span className="hero__badge-num">2+</span>
-              <span className="hero__badge-text">Years of experience</span>
-            </div>
-          </div>
+          <a href="#projects" className="btn btn--white">View My Work</a>
+          <a href="#contact" className="btn btn--ghost">Contact</a>
         </motion.div>
-      </div>
+      </motion.div>
+
+      <motion.div
+        className="hero__scroll"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 1 }}
+      >
+        <div className="hero__scroll-line" />
+      </motion.div>
 
       <Marquee />
     </section>
