@@ -1,4 +1,4 @@
-export type BentoTheme = 'cobalt' | 'obsidian' | 'white' | 'emerald' | 'glass'
+export type BentoTheme = 'cobalt' | 'obsidian' | 'white' | 'emerald' | 'glass' | 'midnight-glass'
 
 export interface SkillGroup {
   category: string
@@ -319,7 +319,7 @@ export const achievements: AchievementItem[] = [
     suffix: '+',
     platform: 'SkillRack',
     detail: 'Solved over 1070+ programming problems enhancing logical thinking.',
-    theme: 'obsidian',
+    theme: 'midnight-glass',
   },
 ]
 

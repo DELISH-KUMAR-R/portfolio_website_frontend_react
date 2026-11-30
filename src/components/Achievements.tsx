@@ -68,6 +68,7 @@ export default function Achievements() {
           kicker="05 · Problem Solving"
           title="Competitive coding & algorithmic milestones."
           subtitle="Consistent practice across data structures, algorithms, and Java engineering challenges."
+          tone="dark"
         />
 
         <div className="achievements-grid">
@@ -117,7 +118,16 @@ export default function Achievements() {
                     >
                       {item.label}
                     </h3>
-                    <p style={{ fontSize: '13px', opacity: 0.8, lineHeight: 1.55 }}>{item.detail}</p>
+                    <p style={{ fontSize: '13px', opacity: 0.82, lineHeight: 1.55 }}>{item.detail}</p>
+                    <div className="achievement-card__meter" aria-hidden="true">
+                      <motion.div
+                        className="achievement-card__meter-fill"
+                        initial={{ width: '0%' }}
+                        whileInView={{ width: idx === 0 ? '82%' : idx === 1 ? '88%' : '94%' }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.9, delay: 0.15 + idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    </div>
                   </div>
                 </BentoTiltCard>
               </motion.div>

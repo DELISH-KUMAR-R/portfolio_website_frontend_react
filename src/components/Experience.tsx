@@ -5,6 +5,15 @@ import { experience } from '../data/portfolio'
 import { BentoTiltCard } from './BentoMark'
 import SectionHeading from './SectionHeading'
 
+const milestoneTags = [
+  'Full-Stack Delivery',
+  'REST APIs & JWT',
+  'React & Redux UI',
+  'MySQL / PostgreSQL',
+  'Testing & Deployments',
+  'Agile / Scrum',
+]
+
 export default function Experience() {
   const timelineRef = useRef<HTMLDivElement>(null)
 
@@ -125,7 +134,10 @@ export default function Experience() {
                   }}
                 >
                   <span className="experience-milestone__num">{String(idx + 1).padStart(2, '0')}</span>
-                  <p style={{ fontSize: '15px', color: 'var(--ink-secondary)', lineHeight: 1.7 }}>{item}</p>
+                  <div className="experience-milestone__body">
+                    <span className="experience-milestone__tag">{milestoneTags[idx] ?? 'Engineering'}</span>
+                    <p style={{ fontSize: '15px', color: 'var(--ink-secondary)', lineHeight: 1.7 }}>{item}</p>
+                  </div>
                 </motion.div>
               </div>
             ))}

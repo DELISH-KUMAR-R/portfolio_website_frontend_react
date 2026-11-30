@@ -68,13 +68,16 @@ function ProjectCardBody({
         </button>
       </div>
 
-      {/* Right Bento Architecture Blueprint Widget */}
+      {/* Right Architecture Blueprint & Live Visual Preview Widget */}
       <div className="project-arch-panel">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, opacity: 0.78 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, opacity: 0.82 }}>
             {project.architecture.label}
           </span>
-          <Server size={16} style={{ opacity: 0.75 }} />
+          <span className="project-live-badge">
+            <span className="project-live-dot" />
+            {project.architecture.metricValue}
+          </span>
         </div>
 
         <div className="project-arch-nodes">
@@ -85,6 +88,59 @@ function ProjectCardBody({
             </div>
           ))}
         </div>
+
+        {project.id === 'mytheron' && (
+          <div className="project-flow-strip" aria-hidden="true">
+            <span>LLM Resume Parser · Blob Storage</span>
+            <span className="project-flow-pill">WS LIVE</span>
+          </div>
+        )}
+
+        {project.id === 'zoho-crm' && (
+          <div className="project-flow-strip" aria-hidden="true">
+            <span>OAuth2 Handshake → Zoho API</span>
+            <span className="project-flow-pill">200 OK</span>
+          </div>
+        )}
+
+        {project.id === 'traceability' && (
+          <div className="project-visual-bars" aria-hidden="true">
+            <div className="project-bar-row">
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span>RACK-A · RAW STOCK</span>
+                <span>78% REM</span>
+              </div>
+              <div className="project-bar-track">
+                <div className="project-bar-fill" style={{ width: '78%' }} />
+              </div>
+            </div>
+            <div className="project-bar-row">
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span>RACK-B · MATERIAL KG</span>
+                <span>54% REM</span>
+              </div>
+              <div className="project-bar-track">
+                <div className="project-bar-fill" style={{ width: '54%' }} />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {project.id === 'safety-dashboard' && (
+          <div className="project-fy-chart" aria-hidden="true">
+            {[
+              { fy: 'FY22', h: '48%' },
+              { fy: 'FY23', h: '68%' },
+              { fy: 'FY24', h: '84%' },
+              { fy: 'FY25', h: '94%' },
+            ].map((bar) => (
+              <div key={bar.fy} className="project-fy-col">
+                <div className="project-fy-bar" style={{ height: bar.h }} />
+                <span className="project-fy-label">{bar.fy}</span>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div
           style={{
@@ -98,9 +154,9 @@ function ProjectCardBody({
                 : '1px solid rgba(255, 255, 255, 0.16)',
           }}
         >
-          <span style={{ fontSize: '12px', opacity: 0.75 }}>{project.architecture.metricLabel}</span>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: '14px', fontWeight: 800 }}>
-            {project.architecture.metricValue}
+          <span style={{ fontSize: '12px', opacity: 0.78 }}>{project.architecture.metricLabel}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-display)', fontSize: '13px', fontWeight: 800 }}>
+            <Server size={14} /> {project.tech.length} Technologies
           </span>
         </div>
       </div>
