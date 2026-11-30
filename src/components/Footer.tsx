@@ -11,15 +11,16 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__inner">
         <div className="footer__top">
-          <div className="footer__brand">
-            <div className="footer__logo">
-              <span className="footer__logo-circle">DK</span>
-              DELISH
+          <div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 800, color: '#ffffff' }}>
+              {personalInfo.name}
             </div>
-            <p>{personalInfo.title}</p>
+            <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.62)' }}>
+              {personalInfo.title} · {personalInfo.experienceDuration}
+            </div>
           </div>
 
-          <nav className="footer__nav">
+          <nav className="footer__nav" aria-label="Footer navigation">
             {navLinks.map((link) => (
               <button key={link.id} type="button" onClick={() => scrollTo(link.id)}>
                 {link.label}
@@ -28,7 +29,14 @@ export default function Footer() {
           </nav>
         </div>
 
-        <p className="footer__copy">© {year} {personalInfo.name}. All rights reserved.</p>
+        <div className="footer__bottom">
+          <span>
+            © {year} {personalInfo.name}. All rights reserved.
+          </span>
+          <span style={{ fontFamily: 'var(--font-script)', fontSize: '20px', color: '#7cc3ff' }}>
+            {personalInfo.handle}
+          </span>
+        </div>
       </div>
     </footer>
   )

@@ -1,75 +1,129 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, useScroll, useTransform } from 'framer-motion'
+import { Award, Code2, Terminal } from 'lucide-react'
 import { achievements } from '../data/portfolio'
+import { useIsDesktop } from '../hooks/useMediaQuery'
+import { BentoTiltCard } from './BentoMark'
+import SectionHeading from './SectionHeading'
 
-function AnimatedValue({ value, delay }: { value: string; delay: number }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '-40px' })
-  const numericMatch = value.match(/^(\d+)(\D*)$/)
-  const [displayed, setDisplayed] = useState(0)
-  const target = numericMatch ? parseInt(numericMatch[1]) : 0
-  const suffix = numericMatch ? numericMatch[2] : ''
-  const isNumeric = !!numericMatch
+function OdometerValue({
+  value,
+  numericTarget,
+  suffix = '',
+}: {
+  value: string
+  numericTarget?: number
+  suffix?: string
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-40px' })
+  const [count, setCount] = useState(0)
 
   useEffect(() => {
-    if (!isInView || !isNumeric) return
-    const duration = 1800
-    const steps = 40
-    const stepTime = duration / steps
-    let current = 0
-    const timer = setTimeout(() => {
-      const interval = setInterval(() => {
-        current++
-        setDisplayed(Math.round((current / steps) * target))
-        if (current >= steps) {
-          setDisplayed(target)
-          clearInterval(interval)
-        }
-      }, stepTime)
-    }, delay * 1000)
-    return () => clearTimeout(timer)
-  }, [isInView, isNumeric, target, delay])
+    if (!inView || numericTarget === undefined) return
+    const duration = 850
+    const start = performance.now()
+    let frameId = 0
 
-  if (!isNumeric) {
-    return (
-      <motion.span
-        ref={ref}
-        className="achievements__value"
-        initial={{ opacity: 0, scale: 0.5 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {value}
-      </motion.span>
-    )
-  }
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setCount(Math.round(eased * numericTarget))
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick)
+      }
+    }
+
+    frameId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frameId)
+  }, [inView, numericTarget])
 
   return (
-    <span ref={ref} className="achievements__value">
-      {isInView ? `${displayed}${suffix}` : `0${suffix}`}
-    </span>
+    <div ref={ref} className="achievement-card__value">
+      {numericTarget !== undefined ? `${inView ? count : 0}${suffix}` : value}
+    </div>
   )
 }
 
 export default function Achievements() {
+  const isDesktop = useIsDesktop()
+  const sectionRef = useRef<HTMLElement>(null)
+
+  // Unique Scroll Transition #7: Opposing Scroll-Tilt Alignment
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'center center'],
+  })
+
+  const leftRotate = useTransform(scrollYProgress, [0, 1], [-5, 0])
+  const rightRotate = useTransform(scrollYProgress, [0, 1], [5, 0])
+  const centerY = useTransform(scrollYProgress, [0, 1], [36, 0])
+
+  const icons = [Code2, Award, Terminal]
+
   return (
-    <section className="achievements">
-      <div className="achievements__grid">
-        {achievements.map((item, i) => (
-          <motion.div
-            key={item.label}
-            className="achievements__card"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.7, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <AnimatedValue value={item.value} delay={i * 0.15} />
-            <h3 className="achievements__label">{item.label}</h3>
-            <p className="achievements__detail">{item.detail}</p>
-          </motion.div>
-        ))}
+    <section id="achievements" className="section achievements-section" ref={sectionRef}>
+      <div className="section__container">
+        <SectionHeading
+          kicker="05 · Problem Solving"
+          title="Competitive coding & algorithmic milestones."
+          subtitle="Consistent practice across data structures, algorithms, and Java engineering challenges."
+        />
+
+        <div className="achievements-grid">
+          {achievements.map((item, idx) => {
+            const Icon = icons[idx % icons.length]
+            const motionStyle =
+              idx === 0
+                ? { rotateZ: leftRotate }
+                : idx === 1
+                  ? { y: centerY }
+                  : { rotateZ: rightRotate }
+
+            return (
+              <motion.div
+                key={item.label}
+                style={isDesktop ? motionStyle : undefined}
+                initial={{ opacity: 0, y: 28, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <BentoTiltCard theme={item.theme} className="achievement-card" maxTilt={6}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span
+                      className={`bento-chip ${
+                        item.theme === 'white' ? 'bento-chip--soft' : 'bento-chip--translucent'
+                      }`}
+                    >
+                      {item.platform}
+                    </span>
+                    <Icon size={22} style={{ opacity: 0.8 }} />
+                  </div>
+
+                  <div>
+                    <OdometerValue
+                      value={item.value}
+                      numericTarget={item.numericTarget}
+                      suffix={item.suffix}
+                    />
+                    <h3
+                      style={{
+                        fontFamily: 'var(--font-display)',
+                        fontSize: '17px',
+                        fontWeight: 700,
+                        marginBottom: '6px',
+                      }}
+                    >
+                      {item.label}
+                    </h3>
+                    <p style={{ fontSize: '13px', opacity: 0.8, lineHeight: 1.55 }}>{item.detail}</p>
+                  </div>
+                </BentoTiltCard>
+              </motion.div>
+            )
+          })}
+        </div>
       </div>
     </section>
   )
