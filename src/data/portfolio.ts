@@ -272,7 +272,7 @@ export const marqueeItemsBottom = [
 export const education = {
   degree: 'Bachelor of Engineering',
   field: 'Computer Science',
-  institution: 'St. Joseph Institute Of Technology, Chennai',
+  institution: "St. Joseph's Institute Of Technology, OMR, Chennai",
   period: '2020 – 2024',
   grade: '8.89 CGPA',
 }

@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion'
-import { Award, BadgeCheck, Calendar, GraduationCap, MapPin } from 'lucide-react'
+import { Award, Calendar, GraduationCap, MapPin } from 'lucide-react'
+import sjitLogo from '../assets/sjit-logo.png'
 import { certifications, education } from '../data/portfolio'
 import { BentoTiltCard } from './BentoMark'
+import { CertLogo } from './CredentialLogos'
 import SectionHeading from './SectionHeading'
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -25,14 +27,28 @@ export default function Education() {
             transition={{ duration: 0.7, ease }}
           >
             <BentoTiltCard theme="emerald" className="bento-card--stretch" maxTilt={4}>
-              <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%', gap: '24px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span className="bento-chip bento-chip--translucent">
-                    <GraduationCap size={14} /> Degree
-                  </span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700 }}>
-                    {education.period}
-                  </span>
+              <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%', gap: '22px' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '14px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <span className="bento-chip bento-chip--translucent" style={{ width: 'fit-content' }}>
+                      <GraduationCap size={14} /> Degree
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, opacity: 0.9 }}>
+                      {education.period}
+                    </span>
+                  </div>
+
+                  <motion.div
+                    className="college-crest-badge"
+                    whileHover={{ scale: 1.07, rotate: 2 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 20 }}
+                  >
+                    <img
+                      src={sjitLogo}
+                      alt="St. Joseph's Institute of Technology OMR Chennai Crest"
+                      className="college-crest-badge__img"
+                    />
+                  </motion.div>
                 </div>
 
                 <div>
@@ -59,17 +75,17 @@ export default function Education() {
                   >
                     {education.degree}
                   </h3>
-                  <p style={{ fontSize: '16px', fontWeight: 600, opacity: 0.92, marginBottom: '10px' }}>
+                  <p style={{ fontSize: '16px', fontWeight: 600, opacity: 0.92, marginBottom: '6px' }}>
                     {education.field}
                   </p>
                 </div>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', paddingTop: '14px', borderTop: '1px solid rgba(255,255,255,0.2)', fontSize: '13px' }}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                    <MapPin size={14} /> {education.institution}
+                    <MapPin size={14} style={{ flexShrink: 0 }} /> {education.institution}
                   </span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                    <Calendar size={14} /> Class of 2024
+                    <Calendar size={14} style={{ flexShrink: 0 }} /> Class of 2024
                   </span>
                 </div>
               </div>
@@ -101,11 +117,14 @@ export default function Education() {
                       initial={{ opacity: 0, x: 20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
+                      whileHover={{ y: -2 }}
                       transition={{ duration: 0.45, delay: 0.2 + idx * 0.1 }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <BadgeCheck size={20} style={{ color: 'var(--bento-cobalt)', flexShrink: 0 }} />
-                        <div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                        <span className="cert-logo-badge">
+                          <CertLogo title={cert.title} size={24} />
+                        </span>
+                        <div style={{ minWidth: 0 }}>
                           <div style={{ fontFamily: 'var(--font-display)', fontSize: '14px', fontWeight: 700, color: 'var(--ink)' }}>
                             {cert.title}
                           </div>

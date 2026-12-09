@@ -1845,6 +1845,55 @@ ul {
   margin: 14px 0 6px;
 }
 
+.achievement-logo-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.08);
+  box-shadow: 0 10px 24px -6px rgba(11, 25, 44, 0.24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.college-crest-badge {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 6px;
+  box-shadow:
+    0 14px 28px -8px rgba(2, 44, 24, 0.45),
+    0 0 0 3px rgba(255, 255, 255, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.college-crest-badge__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cert-logo-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 25, 44, 0.08);
+  box-shadow: 0 6px 14px -4px rgba(11, 25, 44, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .education-section {
   background: linear-gradient(180deg, #e5f1ff 0%, #cfe5ff 100%);
 }
@@ -2352,6 +2401,12 @@ ul {
   .achievement-card {
     min-height: auto;
     gap: 18px;
+  }
+
+  .college-crest-badge {
+    width: 64px;
+    height: 64px;
+    padding: 5px;
   }
 
   .cert-item {

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
-import { Award, Code2, Terminal } from 'lucide-react'
 import { achievements } from '../data/portfolio'
 import { useIsDesktop } from '../hooks/useMediaQuery'
 import { BentoTiltCard } from './BentoMark'
+import { PlatformLogo } from './CredentialLogos'
 import SectionHeading from './SectionHeading'
 
 function OdometerValue({
@@ -59,8 +59,6 @@ export default function Achievements() {
   const rightRotate = useTransform(scrollYProgress, [0, 1], [5, 0])
   const centerY = useTransform(scrollYProgress, [0, 1], [36, 0])
 
-  const icons = [Code2, Award, Terminal]
-
   return (
     <section id="achievements" className="section achievements-section" ref={sectionRef}>
       <div className="section__container">
@@ -73,7 +71,6 @@ export default function Achievements() {
 
         <div className="achievements-grid">
           {achievements.map((item, idx) => {
-            const Icon = icons[idx % icons.length]
             const motionStyle =
               idx === 0
                 ? { rotateZ: leftRotate }
@@ -91,7 +88,7 @@ export default function Achievements() {
                 transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               >
                 <BentoTiltCard theme={item.theme} className="achievement-card" maxTilt={6}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
                     <span
                       className={`bento-chip ${
                         item.theme === 'white' ? 'bento-chip--soft' : 'bento-chip--translucent'
@@ -99,7 +96,13 @@ export default function Achievements() {
                     >
                       {item.platform}
                     </span>
-                    <Icon size={22} style={{ opacity: 0.8 }} />
+                    <motion.span
+                      className="achievement-logo-badge"
+                      whileHover={{ scale: 1.12, rotate: -6 }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 20 }}
+                    >
+                      <PlatformLogo platform={item.platform} size={26} />
+                    </motion.span>
                   </div>
 
                   <div>
